@@ -11580,20 +11580,22 @@ html {
 
 .profile {
   position: relative;
-  height: 75vw;
-  width: 75vw;
-  border-radius: 5vw;
-  margin-top: 5vw;
-  max-height: 40rem;
-  max-width: 40rem;
+  width: min(34rem, 75vw);
+  max-width: 36rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 2.5rem;
+  margin-top: 2rem;
+  overflow: hidden;
 }
 .profile .profile-img {
-  height: 80vw;
-  max-height: 45rem;
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
 }
 .profile .dots-1 {
   position: absolute;
@@ -11731,4 +11733,27 @@ html {
     width: 1.5vw;
     left: -2vw;
   }
+}
+.project-card .project-bg {
+  min-height: 300px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.project-card[data-project="gloop"] .project-bg {
+  background-image: url('assets/GLOOP.png');
+}
+
+.project-card[data-project="mats"] .project-bg {
+  background-image: url('assets/MATS.png');
+}
+
+.project-overlay {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
